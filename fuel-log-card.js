@@ -1,6 +1,6 @@
 /* Fuel Log Card – a fuel log for one or more cars: fill-ups, consumption, cost and price history, saved in a local calendar.
    All Home Assistant languages, follows the user's language.  MIT License – see LICENSE */
-const FLC_VERSION = '1.0.0';
+const FLC_VERSION = '1.1.0';
 // English and German are built in. All other languages of Home Assistant are in fuel-log-card-lang.js (made from translations/*.json) and are loaded when needed.
 const FLC_ALIAS = { 'es-419': 'es', gsw: 'de', nn: 'nb', no: 'nb' };
 const FLC_CODES = ['af', 'ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'cy', 'da', 'el', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'fy', 'ga', 'gl', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'is', 'it', 'ja', 'ka', 'ko', 'lb', 'lt', 'lv', 'mk', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt', 'pt-BR', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sr-Latn', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'ur', 'vi', 'zh-Hans', 'zh-Hant'];
@@ -228,6 +228,6 @@ input{font:inherit;font-size:16px;color:var(--primary-text-color,#212121);backgr
 }
 if (!customElements.get('fuel-log-card')) customElements.define('fuel-log-card', FuelLogCard);
 window.customCards = window.customCards || [];
-if (!window.customCards.some((c) => c.type === 'fuel-log-card')) window.customCards.push({ type: 'fuel-log-card', name: 'Fuel Log Card', description: 'Fuel log with consumption and cost, saved in a local calendar', documentationURL: 'https://github.com/matthiasnattke/fuel-log-card' });
+if (!window.customCards.some((c) => c.type === 'fuel-log-card')) window.customCards.push({ type: 'fuel-log-card', name: 'Fuel Log Card', description: 'Fuel log with consumption and cost, saved in a local calendar', preview: true, documentationURL: 'https://github.com/matthiasnattke/fuel-log-card', getEntitySuggestion: (h, id) => { const s = h && h.states && h.states[id], e = (h && h.entities && h.entities[id]) || {}; return s && id.startsWith('calendar.') && e.platform === 'local_calendar' && /fuel|refuel|tank/i.test(id + ' ' + (s.attributes.friendly_name || '')) ? { config: { type: 'custom:fuel-log-card', calendar: id, cars: 'Car' } } : null; } });
 console.info(`%c FUEL-LOG-CARD %c ${FLC_VERSION} `, 'color:#fff;background:#2b86c9;font-weight:700', 'color:#2b86c9;background:#fff');
 { const el = document.querySelector('home-assistant'); if (el && el.hass) FLC_LANG(el.hass); }
